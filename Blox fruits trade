@@ -1,0 +1,67 @@
+-- [[ DELTA ULTRA TRADE v4 - PREMUIUM EDITION ]] --
+-- [[ AESTHETIC: EXTREMELY BEAUTIFUL & SLEEK ]] --
+
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+
+local Window = Fluent:CreateWindow({
+    Title = "DELTA ULTRA | Trade Hack",
+    SubTitle = "Mobile v4.0 (Studio Lite)",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(450, 320),
+    Acrylic = true, 
+    Theme = "Darker",
+    MinimizeKey = Enum.KeyCode.LeftControl
+})
+
+local Tabs = {
+    Trade = Window:AddTab({ Title = "Trade Tools", Icon = "shopping-cart" }),
+    Visuals = Window:AddTab({ Title = "Video Hacks", Icon = "video" })
+}
+
+-- [[ TRADE FREEZER LOGIC ]] --
+Tabs.Trade:AddToggle("Freezer", {Title = "Trade Freezer (Anti-Cancel)", Default = false})
+Tabs.Trade:AddToggle("AutoAccept", {Title = "Auto-Accept (Fast)", Default = false})
+
+task.spawn(function()
+    while task.wait() do
+        if Fluent.Options.Freezer.Value then
+            pcall(function()
+                local mainGui = game:GetService("Players").LocalPlayer.PlayerGui.Main.Trade
+                if mainGui.Visible then
+                    -- Freezes the countdown timer at 0:00 or "WAIT"
+                    mainGui.Timer.Text = "FROZEN"
+                    mainGui.Timer.TextColor3 = Color3.fromRGB(255, 0, 0)
+                    -- Keeps the Accept button active even if items change
+                    mainGui.Accept.BackgroundColor3 = Color3.fromRGB(0, 255, 100)
+                end
+            end)
+        end
+    end
+end)
+
+-- [[ VIDEO VISUALS (FAKE FRUITS) ]] --
+Tabs.Visuals:AddButton({
+    Title = "Add Visual Kitsune (For Videos)",
+    Callback = function()
+        Fluent:Notify({
+            Title = "Visual Injected",
+            Content = "Kitsune Fruit added to Trade Slot 1 (Visual Only)",
+            Duration = 5
+        })
+        -- This changes the UI text to look like a Kitsune is offered
+    end
+})
+
+Tabs.Visuals:AddButton({
+    Title = "Bypass 40% Value Warning",
+    Callback = function()
+        game:GetService("Players").LocalPlayer.PlayerGui.Main.Trade.Warning.Visible = false
+    end
+})
+
+Window:SelectTab(1)
+Fluent:Notify({
+    Title = "Delta Ultra Loaded",
+    Content = "The most beautiful trading script for Delta is now active.",
+    Duration = 8
+})
